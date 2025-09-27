@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社きらら 事業計画および共同経営者向け教育サイト</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #FDFBF8; /* Warm White */
+            color: #3D3D3D; /* Dark Gray */
+        }
+        .accent-blue { color: #2A4A6A; }
+        .bg-accent-blue { background-color: #2A4A6A; }
+        .border-accent-blue { border-color: #2A4A6A; }
+        .accent-gold { color: #C09553; }
+        .bg-accent-gold { background-color: #C09553; }
+        .border-accent-gold { border-color: #C09553; }
+        .section-title { font-weight: 900; }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .revenue-chart-container {
+            max-width: 800px;
+            height: 400px;
+        }
+        .market-chart-container {
+            max-width: 400px;
+            height: 400px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/90 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold accent-blue">株式会社きらら 事業計画・教育サイト</h1>
+            <nav class="hidden md:flex space-x-8 text-sm font-bold">
+                <a href="#top" class="hover:text-accent-gold transition">TOP</a>
+                <a href="#business_plan" class="hover:text-accent-gold transition">事業計画</a>
+                <a href="#summary" class="hover:text-accent-gold transition">事業サマリー</a>
+                <a href="#storybook" class="hover:text-accent-gold transition">ストーリー</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="top" class="py-24 sm:py-32 bg-accent-blue text-white text-center">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-4xl md:text-6xl font-black">事業の「魂」を、インストールする。</h2>
+                <p class="mt-6 text-lg text-white/80 leading-relaxed">
+                    これは、単なるビジネスプランではありません。この国が抱える最も深い「病」を治し、<br>高齢者の「孤独な資産」を、子どもたちの「未来への希望」へと転換する、壮大な社会変革の物語です。
+                </p>
+            </div>
+        </section>
+
+        <section id="business_plan" class="py-20 sm:py-24">
+            <div class="container mx-auto px-6 max-w-5xl space-y-20">
+                <div class="text-center fade-in-section">
+                    <h3 class="section-title text-3xl md:text-4xl mb-4">事業計画書</h3>
+                    <p class="text-lg text-gray-600">私たちの使命と、その証明</p>
+                </div>
+
+                <div class="fade-in-section">
+                    <h4 class="section-title text-2xl md:text-3xl text-center mb-12">第1章：この国の「病」— 絶望的な構造</h4>
+                    <div class="grid md:grid-cols-2 gap-8 text-left">
+                        <div class="bg-gray-50 p-8 rounded-lg">
+                            <p class="text-6xl mb-4">👴</p>
+                            <h3 class="text-xl font-bold mb-2">孤独な高齢者たち</h3>
+                            <p class="text-gray-700">誰にも看取られず、人生の最期を一人で迎える。彼らが遺す、使い道のない「孤独な資産」は2000兆円とも言われます。</p>
+                        </div>
+                        <div class="bg-gray-50 p-8 rounded-lg">
+                            <p class="text-6xl mb-4">👧</p>
+                            <h3 class="text-xl font-bold mb-2">希望を求める子どもたち</h3>
+                            <p class="text-gray-700">親の愛を知らず、自分の居場所を見つけられない子どもたちが、たくさんいます。</p>
+                        </div>
+                    </div>
+                    <div class="mt-12 max-w-3xl mx-auto bg-red-50 border border-red-200 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-red-800 mb-2">病巣：シルバー民主主義</h4>
+                        <p class="text-gray-700">政治は、票を持つ高齢者ばかりを見て、未来への投資を怠る。この構造は選挙では変えられません。私たちは、これを民間から、根本的にひっくり返します。</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-section">
+                    <h4 class="section-title text-2xl md:text-3xl accent-blue text-center mb-12">社会保障の「矛盾」を、私たちの「使命」に変える</h4>
+                    <div class="text-lg leading-relaxed text-gray-700 space-y-6 bg-white p-8 rounded-lg shadow-xl border-t-4 border-accent-gold">
+                        <div class="flex flex-col md:flex-row items-center justify-around space-y-4 md:space-y-0 text-center text-xl font-bold mb-6">
+                            <div class="text-center">
+                                <p class="text-6xl mb-2">👨‍💼</p>
+                                <p>現役世代</p>
+                                <p class="text-lg font-normal accent-gold">負担：年間約110万円</p>
+                            </div>
+                            <div class="text-4xl text-gray-300 font-light">&rarr;</div>
+                            <div class="text-center">
+                                <p class="text-6xl mb-2">👵</p>
+                                <p>高齢者世代</p>
+                                <p class="text-lg font-normal accent-blue">受給：年間約270万円</p>
+                            </div>
+                        </div>
+                        <p>
+                            資産が十分にあるご高齢者でさえも、若者たちが支えるこの社会保障で生活し、一方で、ご自身の莫大な個人資産は、未来への不安から使われることなく**「死蔵」**されてしまう。
+                        </p>
+                        <p class="font-bold">
+                            この富の**「一方通行」**と**「停滞」**こそが、日本の未来から活力を奪っている根本的な病巣です。
+                        </p>
+                        <p>
+                            私たちの事業は、この矛盾を、美しい**「循環」**へと、完全に**「ひっくり返す」**こと。ご高齢者の「死蔵資産」を、私たちの究極の**「信頼」**によって、未来を担う**「子供たち」**へと、直接的に再分配する。それこそが、私たちの使命なのです。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white py-20 sm:py-24 fade-in-section">
+                    <div class="container mx-auto px-6 text-center">
+                        <h4 class="section-title text-2xl md:text-3xl mb-12">第2章：巨大な市場と、素人たちの「罠」</h4>
+                        <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+                            <div class="text-left">
+                                <h5 class="text-2xl font-bold mb-4">遺贈・寄付という「巨大な市場」</h5>
+                                <p class="mb-4 text-gray-700">このグラフが示す通り、高齢者サポート事業者のうち、実に<span class="font-black text-4xl accent-gold">約7割</span>が、遺贈や寄付の申し出を受け入れる意思を持っています。市場は、巨大です。</p>
+                                <h5 class="text-2xl font-bold mb-4 accent-blue">しかし、そのほとんどは「素人」です。</h5>
+                                <p class="text-gray-700">彼らは、お客様の「意思」と「判断能力」を法的に証明する術を知りません。だから、「親族との裁判」や「契約無効」といった、取り返しのつかないトラブルを頻発させる。これは、私たちにとって、圧倒的な<span class="font-bold">チャンス</span>です。</p>
+                            </div>
+                            <div class="chart-container market-chart-container">
+                                <canvas id="marketChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="summary" class="py-20 sm:py-24 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl space-y-20">
+                <div class="text-center fade-in-section">
+                    <h3 class="section-title text-3xl md:text-4xl mb-4">事業サマリー</h3>
+                    <p class="text-lg text-gray-600">私たちの事業の根幹をなす、絶対的な原理原則と、それを裏付けるデータ。</p>
+                </div>
+
+                <div class="fade-in-section">
+                    <h4 class="font-bold text-2xl text-center mb-8 accent-blue">データで見る、私たちの市場（2025年最新推計）</h4>
+                    <div class="grid md:grid-cols-2 gap-6 text-center">
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                            <p class="text-lg font-bold text-gray-500">独居高齢者数</p>
+                            <p class="text-5xl font-black accent-gold">900<span class="text-xl font-bold">万人超</span></p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                            <p class="text-lg font-bold text-gray-500">認知症高齢者数</p>
+                            <p class="text-5xl font-black accent-gold">471<span class="text-xl font-bold">万人</span></p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-lg col-span-2">
+                            <p class="text-lg font-bold text-gray-500">高齢者世帯の平均貯蓄額</p>
+                            <p class="text-5xl font-black accent-gold">2,509<span class="text-xl font-bold">万円</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in-section">
+                    <h4 class="font-bold text-2xl text-center mb-8 accent-blue">収益シミュレーションと可視化</h4>
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-xl">
+                        <div class="chart-container revenue-chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                        <p class="mt-6 text-gray-700">年間24億円の安定収益で事業を永続させ、そこから生まれる究極の信頼の証である年間205億円というポテンシャルを持つ遺贈収益の全てを、子どもたちの未来のために投資します。</p>
+                        <p class="mt-2 text-xs text-gray-500 text-center">（注：遺贈収益は、年間死亡率4%、平均資産額2,560万円と仮定した場合の理論上の最大値です）</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-section">
+                    <h4 class="font-bold text-2xl text-center mb-8 accent-blue">原則：私たちは「労働」せず、人生を「監督」する</h4>
+                    <div class="bg-white p-8 rounded-lg shadow-xl border-t-4 border-accent-gold text-center">
+                        <p class="text-gray-700 mb-6">私たちのスタッフは、介護や雑務といった「労働」は一切行いません。高度な専門知識で訓練されたプロとして、お客様の人生の「総監督」となり、中央の「司令塔」として、全ての外部専門家を動かします。</p>
+                        <div class="relative w-full max-w-lg mx-auto aspect-square">
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-32 h-32 bg-accent-blue text-white rounded-full flex items-center justify-center font-bold text-sm">司令塔<br>(私たち)</div>
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 bg-gray-100 p-2 rounded-md text-xs shadow">24時間コールセンター</div>
+                            <div class="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 bg-gray-100 p-2 rounded-md text-xs shadow">訪問介護事業所</div>
+                            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 bg-gray-100 p-2 rounded-md text-xs shadow">提携葬儀社</div>
+                            <div class="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 bg-gray-100 p-2 rounded-md text-xs shadow">本部法人</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in-section">
+                    <h4 class="font-bold text-2xl text-center mb-8 accent-blue">私たちの、揺るぎない「強み」</h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                            <h5 class="font-bold text-lg mb-2 accent-gold">① 究極のワンストップ専門性</h5>
+                            <p class="text-sm">介護、医療、法律、不動産、経営。代表である私が、人生のあらゆる問題を一人で監督できる、唯一無二の存在です。</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                            <h5 class="font-bold text-lg mb-2 accent-gold">② 一族100年の社会的信用</h5>
+                            <p class="text-sm">明治から続く地域への奉仕の歴史と、物理的な自社ビル。私たちの信用は、金では買えません。</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                            <h5 class="font-bold text-lg mb-2 accent-gold">③ 完璧なリスク管理体制</h5>
+                            <p class="text-sm">「介護のプロ」「主治医」「公証人」という三重のチェックで、お客様の意思を、誰にも覆せない形で守り抜きます。</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                            <h5 class="font-bold text-lg mb-2 accent-gold">④ 崇高な事業理念</h5>
+                            <p class="text-sm">私たちの事業は、社会の矛盾を解決し、「幸せの総和」を増やすという、深い共感を呼ぶ使命に基づいています。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="storybook" class="py-20 sm:py-24">
+            <div class="container mx-auto px-6 max-w-4xl space-y-16">
+                <div class="text-center fade-in-section">
+                    <h3 class="section-title text-3xl md:text-4xl mb-4">ストーリーブック</h3>
+                    <p class="text-lg text-gray-600">私たちの事業を物語る、４つの「魂」</p>
+                </div>
+
+                <div class="fade-in-section">
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-xl border-l-8 border-accent-gold">
+                        <h4 class="font-bold text-2xl mb-4">File 01：一郎さんの生きがい</h4>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            十分な資産を持ちながら、「もしも」の不安から、質素で孤独な日々を送る高齢者。私たちが、日本の社会保障制度という「本当のセーフティネット」を示した時、彼の「死蔵資産」は、彼自身の人生を輝かせる「生きた資産」へと変わりました。これは、「守る恐怖」を「使う勇気」に変える物語です。
+                        </p>
+                        <a href="https://gemini.google.com/share/13de3b20ca75" target="_blank" rel="noopener noreferrer" class="font-bold text-accent-blue hover:underline">物語を読む &rarr;</a>
+                    </div>
+                </div>
+                <div class="fade-in-section">
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-xl border-l-8 border-accent-blue">
+                        <h4 class="font-bold text-2xl mb-4">File 02：ななみちゃんの二つの未来</h4>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            一人の高齢者、一郎様の「最後の生きがい」が、どうやって、親と暮らせない一人の少女、ななみちゃんの「未来への希望」へと変わったのか。私たちの事業の究極の目的である「幸せの永久機関」を、最も具体的に描いた物語です。
+                        </p>
+                        <a href="https://gemini.google.com/share/3f78f6d68248" target="_blank" rel="noopener noreferrer" class="font-bold text-accent-blue hover:underline">物語を読む &rarr;</a>
+                    </div>
+                </div>
+                <div class="fade-in-section">
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-xl border-l-8 border-accent-gold">
+                        <h4 class="font-bold text-2xl mb-4">File 03：縁（えにし）の執行人</h4>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            9歳で祇園に上がり、自らの腕一本で人生を切り拓いたカツエ様。45年前、私の祖父が彼女の店で示した一つの「誠意」が、世代を超え、時を超えて、私たちが彼女の「最後の家族」となる、という「縁」になりました。私たちの仕事が、単なる契約ではなく、人と人との、深く温かい繋がりの先にあることを証明する物語です。
+                        </p>
+                        <a href="https://gemini.google.com/share/db8c1fcbb699" target="_blank" rel="noopener noreferrer" class="font-bold text-accent-blue hover:underline">物語を読む &rarr;</a>
+                    </div>
+                </div>
+                <div class="fade-in-section">
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-xl border-l-8 border-accent-blue">
+                        <h4 class="font-bold text-2xl mb-4">File 04：私の意思を守ってくれて、ありがとう。</h4>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            ALSという過酷な運命の中で、「機械に繋がれて生きるのは、私ではない」と、尊厳ある最期を望んだ高橋様。私たちが「法的な家族」として、その最後の自己決定権を、病院という大きな組織から守り抜いた、私たちの「覚悟」の物語です。
+                        </p>
+                        <a href="https://g.co/gemini/share/b6310c7da16c" target="_blank" rel="noopener noreferrer" class="font-bold text-accent-blue hover:underline">物語を読む &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vision" class="py-20 sm:py-24 bg-white fade-in-section">
+            <div class="container mx-auto px-6 text-center max-w-4xl">
+                <h2 class="section-title text-3xl md:text-4xl accent-blue mb-12">結論：幸せの永久機関の完成</h2>
+                <div class="bg-gray-50 p-10 rounded-lg shadow-xl">
+                    <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8 text-2xl font-bold">
+                        <div class="text-center">
+                            <p class="text-6xl mb-2">👴</p>
+                            <p>高齢者の<br>「ありがとう」(遺贈)</p>
+                        </div>
+                        <div class="text-4xl text-gray-300 font-light transform md:rotate-0 rotate-90">&rarr;</div>
+                        <div class="text-center">
+                            <p class="text-6xl mb-2">🏛️</p>
+                            <p>私たちのNPO法人<br>(聖なる器)</p>
+                        </div>
+                        <div class="text-4xl text-gray-300 font-light transform md:rotate-0 rotate-90">&rarr;</div>
+                        <div class="text-center">
+                            <p class="text-6xl mb-2">👧</p>
+                            <p>子どもたちの<br>「未来への希望」</p>
+                        </div>
+                    </div>
+                    <p class="mt-8 text-xl leading-relaxed">
+                        高齢者の「人生最後のありがとう」が、子どもたちの「未来への希望」へと転換され続ける。関わる全ての人間を幸福にする、この国の「幸せの総和」を増やす、完璧な循環システム。これが、私たちの事業の全てです。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-10 mt-16 border-t">
+        <p class="text-gray-600">株式会社きらら</p>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Revenue Chart
+    const revenueCtx = document.getElementById('revenueChart')?.getContext('2d');
+    if (revenueCtx) {
+        new Chart(revenueCtx, {
+            type: 'bar',
+            data: {
+                labels: ['年間会費収益 (事業基盤)', ['年間遺贈収益', '（最大ポテンシャル）']],
+                datasets: [{
+                    label: '年間収益（円）',
+                    data: [2400000000, 20480000000],
+                    backgroundColor: ['rgba(42, 74, 106, 0.7)', 'rgba(192, 149, 83, 0.7)'],
+                    borderColor: ['#2A4A6A', '#C09553'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) { return label.join(' '); }
+                                return label;
+                            },
+                            label: function(context) {
+                                let value = context.parsed.x;
+                                if (value >= 100000000) { return (value / 100000000).toLocaleString('ja-JP') + ' 億円'; }
+                                return value.toLocaleString('ja-JP') + ' 円';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                if (value >= 100000000) { return (value / 100000000) + '億円'; }
+                                return value;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Market Chart
+    const marketChartData = {
+        labels: ['申出があれば受け取る', '依頼し受け取る', '受け取らない'],
+        datasets: [{
+            label: '寄附・遺贈の受取方針',
+            data: [66.2, 3.9, 29.9],
+            backgroundColor: ['#2A4A6A', '#C09553', '#E0E0E0'],
+            borderColor: '#FDFBF8',
+            borderWidth: 5,
+            hoverOffset: 4
+        }]
+    };
+    const marketChartOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    font: { size: 14, family: "'Noto Sans JP', sans-serif" }
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) { return tooltipItems[0].label; },
+                    label: function(context) {
+                        let label = context.dataset.label || '';
+                        if (label) { label += ': '; }
+                        if (context.parsed !== null) { label += context.parsed + '%'; }
+                        return label;
+                    }
+                }
+            }
+        }
+    };
+    let marketChart;
+    const marketChartCanvas = document.getElementById('marketChart');
+
+
+    // Intersection Observer for animations and chart loading
+    const sections = document.querySelectorAll('.fade-in-section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                if (entry.target.contains(marketChartCanvas) && !marketChart) {
+                    const ctx = marketChartCanvas.getContext('2d');
+                    marketChart = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: marketChartData,
+                        options: marketChartOptions
+                    });
+                }
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('header nav a').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                const headerOffset = document.querySelector('header').offsetHeight;
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+            
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>
